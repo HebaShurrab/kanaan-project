@@ -1,0 +1,53 @@
+/* شريط البحث العلوي */
+.search-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 1100;
+  animation: slideIn 0.3s ease-out; /* التأثير عند الظهور */
+}
+
+.search-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  font-size: 20px;
+  outline: none;
+  font-family: inherit;
+  background: transparent;
+}
+
+.icon-btn-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+}
+
+/* تعريف الأنيميشن لكي لا يحدث خطأ */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
