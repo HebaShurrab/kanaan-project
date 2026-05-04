@@ -9,12 +9,12 @@
 }
 
 .navbar-header.scrolled {
-  background: #fff;
+  background: #ffffff;
   box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
 .navbar-header.not-scrolled {
-  background: rgba(255,255,255,0.95);
+  background:#ffffff;
   box-shadow: none;
 }
 

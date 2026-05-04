@@ -1,42 +1,6 @@
+/* src/components/pages/HomePage/HomePage.css */
 .home-page {
-  min-height: 80vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 40px 20px;
-  background-color: #fdfdfd;
-}
-
-.hero-section {
-  text-align: center;
-  margin-top: 50px;
-  max-width: 800px;
-}
-
-.hero-title {
-  font-size: 3rem;
-  color: #1a3d1a; /* لون أخضر كنعاني */
-  margin-bottom: 20px;
-}
-
-.hero-subtitle {
-  font-size: 1.2rem;
-  color: #555;
-  line-height: 1.8;
-}
-
-.explore-button {
-  margin-top: 30px;
-  padding: 12px 30px;
-  font-size: 1.1rem;
-  background-color: #c0a060; /* لون ذهبي */
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-}
-
-.explore-button:hover {
-  background-color: #a88a4d;
+  width: 100%;
+  min-height: 100vh;
+  /* أي تنسيقات عامة للصفحة ككل */
 }
