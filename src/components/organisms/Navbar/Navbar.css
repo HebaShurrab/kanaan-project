@@ -91,7 +91,7 @@
 }
 
 /* الأزرار */
-.icon-btn {
+.icon-btn-nav {
   background: none;
   border: none;
   cursor: pointer;
@@ -104,7 +104,7 @@
   transform: scale(1.1);
 }
 
-.cart-badge {
+/* .cart-badge {
   position: absolute;
   top: -6px;
   left: -6px;
@@ -117,7 +117,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
+} */
 
 /* القائمة المتنقلة */
 .mobile-menu {

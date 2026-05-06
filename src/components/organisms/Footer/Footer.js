@@ -1,7 +1,9 @@
-import { FaFacebookF, FaInstagram, FaTwitter } from "react-icons/fa";
+
+
 import { Link } from "react-router-dom";
-import footerlogo from "../../../assets/footerlogo.png"; // تأكد من المسار حسب هيكلة src
 import "./Footer.css";
+import SocialIcons from "../../molecules/SocialIcons/SocialIcons";
+import { Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   const links = [
@@ -12,62 +14,48 @@ export default function Footer() {
   ];
 
   return (
-    <footer dir="rtl" className="footer-main">
+    <footer className="footer" dir="rtl">
       <div className="footer-container">
-        
-        {/* قسم الشعار */}
+
+        {/* الشعار */}
         <div>
-          <div className="footer-logo-wrapper">
-            <img 
-              src={footerlogo} 
-              alt="لوغو كنعان" 
-              className="footer-logo-img" 
-            />
+          <div className="logo-row">
+            <img src="/assets/footerlogo.png" alt="لوغو كنعان" />
           </div>
+
           <p className="footer-text">
             منصة المنتجات الفلسطينية الأصيلة. ندعم الأسر المنتجة ونحافظ على التراث.
           </p>
         </div>
 
-        {/* قسم الروابط */}
+        {/* روابط */}
         <div>
           <h3 className="footer-title">روابط</h3>
-          {links.map((link) => (
-            <Link 
-              key={link.path} 
-              to={link.path} 
-              className="footer-link"
-            >
-              {link.label}
+
+          {links.map((l) => (
+            <Link key={l.path} to={l.path} className="footer-link">
+              {l.label}
             </Link>
           ))}
         </div>
 
-        {/* قسم التواصل */}
+        {/* تواصل */}
         <div>
           <h3 className="footer-title">تواصل معنا</h3>
-          <p className="footer-contact-info">📧 info@canaan.ps</p>
-          <p className="footer-contact-info">📍 Palestine - Gaza</p>
+
+          <p className="footer-text"><Mail size={22} color="#dbeedb" />  info@canaan.ps</p>
+          <p className="footer-text"><MapPin size={22} color="#dbeedb" />  Palestine - Gaza</p>
         </div>
 
-        {/* قسم السوشيال ميديا */}
+        {/* سوشيال */}
         <div>
           <h3 className="footer-title">تابعنا</h3>
-          <div className="social-links">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social-icon">
-              <FaFacebookF size={22} />
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="social-icon">
-              <FaInstagram size={22} />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="social-icon">
-              <FaTwitter size={22} />
-            </a>
-          </div>
+          <SocialIcons />
         </div>
+
       </div>
 
-      {/* الحقوق السفلى */}
+      {/* bottom */}
       <div className="footer-bottom">
         © 2026 كنعان - جميع الحقوق محفوظة
       </div>

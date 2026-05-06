@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { ShoppingCart, Search, User, Menu, X } from "lucide-react";
+import {  Search, User, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import SearchBar from "../../molecules/SearchBar/SearchBar";
+import CartIcon from "../../molecules/CartIcon/CartIcon";
+import Button from "../../atoms/Button/Button";
 import "./Navbar.css"; 
 
-export default function Navbar({ cartCount = 0 }) {
+export default function Navbar({ cartCount = 0, isLoggedIn }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -29,23 +31,6 @@ export default function Navbar({ cartCount = 0 }) {
       dir="rtl" 
       className={`navbar-header ${scrolled ? 'scrolled' : 'not-scrolled'}`}
     >
-      {/* شريط البحث العلوي */}
-      {/* {searchOpen && (
-        <div className="search-overlay">
-          <div className="search-container">
-            <Search size={24} color="#1f4d1f" />
-            <input
-              type="text"
-              className="search-input"
-              placeholder="ابحث عن منتجات كنعان الأصيلة..."
-              autoFocus
-            />
-            <button onClick={() => setSearchOpen(false)} className="icon-btn">
-              <X size={28} color="#444" />
-            </button>
-          </div>
-        </div>
-      )} */}
 
       {searchOpen && (
         <SearchBar onClose={() => setSearchOpen(false)} />
@@ -66,7 +51,7 @@ export default function Navbar({ cartCount = 0 }) {
                 key={link.path}
                 to={link.path}
                 className="nav-link"
-                style={{ color: isActive ? "#1f4d1f" : "#444" }}
+                style={{ color: isActive ? "#2d6a2d" : "#444" }}
               >
                 {link.label}
                 <span 
@@ -79,19 +64,17 @@ export default function Navbar({ cartCount = 0 }) {
         </nav>
 
         {/* Icons */}
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <button onClick={() => setSearchOpen(true)} className="icon-btn">
+        {/* <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <button onClick={() => setSearchOpen(true)} className="icon-btn-nav">
             <Search size={26} color="#1f4d1f" />
           </button>
 
-          <button className="icon-btn">
+          <button className="icon-btn-nav">
             <User size={26} color="#1f4d1f" />
           </button>
 
-          <button className="icon-btn">
-            <ShoppingCart size={26} color="#1f4d1f" />
-            {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-          </button>
+
+          <CartIcon count={cartCount} />
 
           <button 
             className="icon-btn show-mobile" 
@@ -99,7 +82,40 @@ export default function Navbar({ cartCount = 0 }) {
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-        </div>
+        </div> */}
+
+        {/* Icons */}
+<div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+  {/* زر البحث يبقى دائماً للجميع */}
+  <button onClick={() => setSearchOpen(true)} className="icon-btn-nav">
+    <Search size={26} color="#1f4d1f" />
+  </button>
+
+ {/* أيقونة السلة تبقى دائماً للجميع */}
+  <CartIcon count={cartCount} />
+  {/* المنطق الشرطي لتبديل أيقونة المستخدم بأزرار الدخول */}
+  {isLoggedIn ? (
+    <Link to="/profile" className="icon-btn-nav">
+      <User size={26} color="#1f4d1f" />
+    </Link>
+  ) : (
+    <div className="auth-actions" style={{ display: "flex", gap: "10px" }}>
+      <Link to="/login" className="login-btn-nav"><Button variant="outline">تسجيل دخول</Button></Link>
+      <Link to="/signup" className="signup-btn-nav"><Button variant="primary">إنشاء حساب</Button></Link>
+    </div>
+  )}
+
+ 
+
+  {/* زر المنيو للموبايل */}
+  <button 
+    className="icon-btn show-mobile" 
+    onClick={() => setMenuOpen(!menuOpen)}
+  >
+    {menuOpen ? <X size={24} /> : <Menu size={24} />}
+  </button>
+</div>
+        
       </div>
 
       {/* Mobile Menu */}
