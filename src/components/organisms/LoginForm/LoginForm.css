@@ -1,0 +1,36 @@
+.login-form-inner {
+    @apply flex flex-col items-center w-full max-w-lg mx-auto;
+}
+
+.inputs-group {
+    @apply w-full flex flex-col gap-5 mb-5;
+}
+
+.login-extras {
+    @apply w-full flex justify-between items-center text-white/90 text-sm mb-10;
+}
+
+.remember-checkbox {
+    @apply flex items-center gap-2 cursor-pointer;
+}
+
+.remember-checkbox input {
+    @apply w-4 h-4 accent-white cursor-pointer;
+}
+
+.forgot-link {
+    @apply hover:text-white hover:underline transition-all;
+}
+
+.login-submit-btn {
+    @apply w-full bg-white text-emerald-900 font-bold py-3.5 rounded-full 
+           hover:bg-opacity-90 transition-all text-xl shadow-lg;
+}
+
+.go-to-signup {
+    @apply text-white/80 mt-6 text-sm;
+}
+
+.go-to-signup a {
+    @apply text-white font-bold hover:underline ml-1;
+}

@@ -4,9 +4,11 @@ import { Link, useLocation } from "react-router-dom";
 import SearchBar from "../../molecules/SearchBar/SearchBar";
 import CartIcon from "../../molecules/CartIcon/CartIcon";
 import Button from "../../atoms/Button/Button";
+import { useAuth } from "../../../context/AuthContext"; // 1. استدعاء الشنطة
 import "./Navbar.css"; 
 
-export default function Navbar({ cartCount = 0, isLoggedIn }) {
+export default function Navbar({ cartCount = 0}) {
+  const { isLoggedIn, user, logout } = useAuth(); // 2. سحب الحالة والدوال من الشنطة
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -95,9 +97,19 @@ export default function Navbar({ cartCount = 0, isLoggedIn }) {
   <CartIcon count={cartCount} />
   {/* المنطق الشرطي لتبديل أيقونة المستخدم بأزرار الدخول */}
   {isLoggedIn ? (
-    <Link to="/profile" className="icon-btn-nav">
-      <User size={26} color="#1f4d1f" />
-    </Link>
+    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              {/* أيقونة البروفايل تظهر عند تسجيل الدخول */}
+              <Link to="/profile" className="icon-btn-nav" title={user?.name}>
+                <User size={26} color="#1f4d1f" />
+              </Link>
+              
+              {/* زر خروج سريع (اختياري) */}
+              <Button onClick={logout} className="icon-btn-nav logout-btn" title="تسجيل خروج" variant="primary">
+
+                {/* <LogOut size={22} color="#cc0000" /> */}
+                تسجيل خروج
+              </Button>
+            </div>
   ) : (
     <div className="auth-actions" style={{ display: "flex", gap: "10px" }}>
       <Link to="/login" className="login-btn-nav"><Button variant="outline">تسجيل دخول</Button></Link>
@@ -108,12 +120,12 @@ export default function Navbar({ cartCount = 0, isLoggedIn }) {
  
 
   {/* زر المنيو للموبايل */}
-  <button 
-    className="icon-btn show-mobile" 
+  <Button 
+    className="icon-btn show-mobile"  
     onClick={() => setMenuOpen(!menuOpen)}
   >
     {menuOpen ? <X size={24} /> : <Menu size={24} />}
-  </button>
+  </Button>
 </div>
         
       </div>

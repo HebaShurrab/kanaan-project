@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import ProductCard from '../../molecules/ProductCard/ProductCard';
 import Button from '../../atoms/Button/Button';
-import { Gift, Sparkles, Package, Utensils, Gem } from "lucide-react";
+import {  Package, Utensils, Gem ,Shirt,Spool} from "lucide-react";
 import './ProductsSection.css';
 
 // بيانات المنتجات (ممكن لاحقًا تتحول API)
@@ -27,9 +27,10 @@ const PRODUCTS = [
 const CATEGORIES = [
   { id: "all", label: "الكل", icon: <Package size={20} /> },
   { id: "food", label: "منتجات غذائية", icon: <Utensils size={20} /> },
-  { id: "skincare", label: "عناية بالبشرة", icon: <Sparkles size={20} /> },
-  { id: "crafts", label: "حرف يدوية", icon: <Gem size={20} /> },
-  { id: "accessories", label: "هدايا واكسسوارات", icon: <Gift size={20} /> },
+  // { id: "skincare", label: "عناية بالبشرة", icon: <Sparkles size={20} /> },
+  { id: "crafts", label: "حرف يدوية و أدوات", icon: <Spool size={20} /> },
+  { id: "accessories", label: " اكسسوارات", icon: <Gem size={20} /> },
+  { id: "clothing", label: "ملابس", icon: <Shirt size={20} /> },
 ];
 
 export default function ProductsSection({ onAddToCart }) {
@@ -43,7 +44,7 @@ export default function ProductsSection({ onAddToCart }) {
     <section className="products-section" id="products">
       <div className="container">
         <header className="section-header">
-          <h2>"كل منتج حكاية... اكتشف جمال المنتجات الفلسطينية"</h2>
+          <h2>كل منتج حكاية... اكتشف جمال المنتجات الفلسطينية</h2>
         </header>
 
         <nav className="filter-nav">

@@ -1,0 +1,45 @@
+.email-sent-inner {
+    @apply flex flex-col items-center w-full max-w-lg mx-auto text-center;
+}
+
+.success-icon-wrapper {
+    @apply mb-8 relative;
+}
+
+.icon-circle {
+    @apply relative flex items-center justify-center text-white/90;
+}
+
+.check-badge {
+    @apply absolute -bottom-1 right-0 bg-green-500 text-white w-8 h-8 rounded-full 
+           flex items-center justify-center border-4 border-emerald-900 font-bold;
+}
+
+.success-title {
+    @apply text-white text-3xl font-bold mb-6;
+}
+
+.description-text {
+    @apply text-white/90 text-lg mb-10 leading-relaxed;
+}
+
+.brand-name {
+    @apply font-bold text-green-400 my-1;
+}
+
+.instruction {
+    @apply text-sm mt-4 text-white/70 px-4;
+}
+
+.back-login-btn {
+    @apply w-full bg-green-600 text-white font-bold py-3.5 rounded-full 
+           hover:bg-green-700 transition-all text-xl shadow-lg mb-8;
+}
+
+.resend-section {
+    @apply text-white/80 text-sm flex gap-2 items-center;
+}
+
+.resend-link {
+    @apply text-white font-bold hover:underline transition-all;
+}

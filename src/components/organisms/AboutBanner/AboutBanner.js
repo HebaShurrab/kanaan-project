@@ -17,7 +17,7 @@ export default function AboutBanner() {
       {/* المحتوى */}
       <div className="about-content">
         <h2 className="about-title">
-          "منتجات فلسطينية أصيلة مع كنعان"
+          منتجات فلسطينية أصيلة مع كنعان
         </h2>
 
         <p className="about-text">

@@ -1,25 +1,3 @@
-/* .hero-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 32px;
-  border-radius: 40px;
-  font-weight: 700;
-  font-size: 16px;
-  text-decoration: none;
-  transition: 0.3s;
-}
-.hero-button.primary {
-  background: #1f4d1f;
-  color: #fff;
-}
-.hero-button.secondary {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 16px 28px;
-} */
-
 .btn-atom {
   display: inline-flex;
   align-items: center;
@@ -57,11 +35,11 @@
   opacity: 0.9;
 }
 .btn-atom.outline {
-  background-color: #f4efe6; /* اللون الذي طلبتِه */
-  color: #444; /* لون النص ليكون متناسقاً مع الخلفية الفاتحة */
-  border: 1px solid transparent; /* اختياري: لإزالة أي حدود */
+  background-color: #f4efe6; 
+  color: #444;
+  border: 1px solid transparent; 
 }
 .btn-atom.outline:hover {
-  background-color: #e8e2d8; /* درجة أغمق قليلاً عند تمرير الماوس للتفاعل */
+  background-color: #e8e2d8; 
   transform: translateY(-2px);
 }

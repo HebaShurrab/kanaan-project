@@ -100,6 +100,11 @@
   position: relative;
 }
 
+.logout-btn{
+
+  padding: 12px 30px;
+
+}
 .icon-btn:hover {
   transform: scale(1.1);
 }
@@ -121,7 +126,7 @@
 
 /* القائمة المتنقلة */
 .mobile-menu {
-  background: #fff;
+  background: #ffffff;
   border-top: 1px solid #eee;
   padding: 16px;
 }

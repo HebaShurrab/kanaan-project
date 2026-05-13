@@ -17,23 +17,24 @@ export default function CategoryCircles() {
       image:
         "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=300&q=75&auto=format",
     },
-    {
-      id: "skincare",
-      label: "عناية بالبشرة",
-      image:
-        "https://images.unsplash.com/photo-1601612628452-9e99ced43524?w=300&q=75&auto=format",
-    },
+   
     {
       id: "crafts",
-      label: "حرف يدوية",
+      label: "حرف يدوية و ادوات",
       image:
         "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&q=75&auto=format",
     },
     {
       id: "accessories",
-      label: "هدايا واكسسوارات",
+      label: "اكسسوارات",
       image:
         "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&q=75&auto=format",
+    },
+     {
+      id: "clothing",
+      label: "ملابس",
+      image:
+        "https://images.unsplash.com/photo-1601612628452-9e99ced43524?w=300&q=75&auto=format",
     },
   ];
 
