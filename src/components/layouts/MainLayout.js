@@ -5,8 +5,8 @@ const MainLayout = ({ children,cartCount,isLoggedIn }) => {
   return (
     <>
       <Navbar cartCount={cartCount} isLoggedIn={isLoggedIn}/>
-      <main>{children}</main> {/* هنا ستظهر الصفحات (Home, Products, إلخ) */}
-      {/* <Footer /> يمكن إضافة الفوتر هنا لاحقاً */}
+      <main  className=" relative z-0"
+  style={{ pointerEvents: "auto" }}>{children}</main> 
       <Footer />
     </>
   );

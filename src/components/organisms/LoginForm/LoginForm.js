@@ -1,15 +1,14 @@
 import React, { useState } from 'react';
 import AuthInput from '../../molecules/AuthInput/AuthInput';
 import { validateLogin } from '../../../validations/authValidation';
-
 import Button from '../../atoms/Button/Button';
 import { Link ,useNavigate} from "react-router-dom";
-import { useAuth } from '../../../context/AuthContext'; // استدعاء الشنطة
+import { useAuth } from '../../../context/AuthContext'; 
 import './LoginForm.css'
 
 const LoginForm = () => {
-  const { login } = useAuth(); // سحب دالة اللوجن من الشنطة
-  const navigate = useNavigate(); // دالة التنقل بين الصفحات
+  const { login } = useAuth(); 
+  const navigate = useNavigate(); 
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -18,51 +17,53 @@ const LoginForm = () => {
 
 const [errors, setErrors] = useState({});
 
-  // 2. دالة التعامل مع التغيير (تحديث البيانات ومسح الخطأ عند الكتابة)
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
-  // 3. دالة معالجة الإرسال
-  const handleSubmit = (e) => {
+const handleSubmit = (e) => {
     e.preventDefault();
     
     const validationErrors = validateLogin(formData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      console.log("بيانات تسجيل الدخول جاهزة للإرسال:", formData);
-     // 1. جلب البيانات التي تم تخزينها عند "تسجيل الحساب"
-  const savedUser = JSON.parse(localStorage.getItem("registered_user_test"));
+      // console.log("بيانات تسجيل الدخول جاهزة للإرسال:", formData);
+      const savedUser = JSON.parse(localStorage.getItem("registered_user_test"));
+      if (formData.email === "heba@kanaan.ps" && formData.password === "Heba1234") {
+        const mockAdminData = { 
+          id: "admin_01", 
+          name: "Eng. Heba Shurrab", 
+          email: formData.email,
+          role: "admin", 
+          token: "mock_jwt_admin_token_kanaan_..."
+        };    
+        
+        login(mockAdminData); 
+        console.log("تم تسجيل الدخول بصلاحيات: الأدمن (Admin)");
+        navigate("/");
+        
+      } 
+      else if (savedUser && formData.email === savedUser.email && formData.password === savedUser.password) {
+        
+        const mockCustomerData = {
+          id: "customer_" + Date.now(),
+          name: savedUser.name,
+          email: savedUser.email,
+          role: "customer", 
+          token: "mock_jwt_customer_token_kanaan_..."
+        };
 
-  // 2. التحقق الديناميكي
-  if (savedUser && formData.email === savedUser.email && formData.password === savedUser.password) {
-    login(savedUser); // نجاح الدخول ببياناتك الخاصة
-    navigate("/");
-  } else {
-    setErrors({ server: "البريد الإلكتروني أو كلمة المرور غير مطابقة لما سجلتِ به!" });
-  }
+        login(mockCustomerData); 
+        console.log("تم تسجيل الدخول بصلاحيات: زبون عادي (Customer)");
+        navigate("/");
 
+      } else {
+        setErrors({ server: "البريد الإلكتروني أو كلمة المرور غير مطابقة للبيانات المسجلة!" });
+      }
     }
-      // هنا ستتم المرحلة الثانية (الربط مع API تسجيل الدخول)
-  //     if (formData.password !== "Heba1234") { 
-  //     setErrors({ server: "كلمة المرور التي أدخلتها غير صحيحة!" });
-  //   } else {
-  //     const mockUserData = { 
-  //         id: 1, 
-  //         name: "Eng. Heba Shurrab", 
-  //         email: formData.email,
-  //         role: "admin" 
-  //       };    
-  //       login(mockUserData); // تخزين بيانات المستخدم في الشنطة
-  //       navigate("/"); // التنقل إلى صفحة الملف الشخصي
-  //     }
-
-  // } else {
-  //   setErrors(validationErrors);
-  //   }
   };
 
   return (
@@ -87,21 +88,11 @@ const [errors, setErrors] = useState({});
       </div>
 
       <div className="login-extras">
-        {/* <label className="remember-checkbox">
-          <input 
-            type="checkbox" 
-            checked={formData.rememberMe}
-            onChange={(e) => setFormData({...formData, rememberMe: e.target.checked})}
-          />
-          <span>تذكرني</span>
-        </label> */}
-
        <Link to="/forgot-password" className="forgot-link">
   هل نسيت كلمة المرور؟
     </Link>
       
       </div>
-      {/* هاد رح يضل هيك للموك داتا  */}
       {errors.server && <p className="server-error-message">{errors.server}</p>}
 
       <Button type="submit" className="login-submit-btn">

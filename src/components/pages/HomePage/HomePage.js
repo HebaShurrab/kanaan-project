@@ -15,8 +15,6 @@ const HomePage = ({ onAddToCart }) => {
       <ProductsSection  onAddToCart={onAddToCart} />
       <CategoryCircles />
       <AboutBanner />
-
-      {/* يمكنك لاحقاً إضافة مكونات أخرى هنا مثل LatestProducts أو FeaturedCategories */}
     </div>
   );
 };

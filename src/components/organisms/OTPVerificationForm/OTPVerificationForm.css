@@ -12,7 +12,7 @@
 
 .otp-inputs-container {
     @apply flex gap-3 justify-center mb-6; 
-    direction: ltr;/* dir-ltr لضمان ترتيب الحقول من اليسار لليمين */
+    direction: ltr;
 }
 
 .otp-input-field {

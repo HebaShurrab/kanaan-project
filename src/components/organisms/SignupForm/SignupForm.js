@@ -4,16 +4,16 @@ import AuthLayout from '../../layouts/AuthLayout/AuthLayout';
 import SocialIcons from '../../molecules/SocialIcons/SocialIcons';
 import Button from '../../atoms/Button/Button';
 import AuthInput from '../../molecules/AuthInput/AuthInput';
-import { useNavigate } from 'react-router-dom'; // 1. للاستخدام في التحويل بعد النجاح
-import { useAuth } from '../../../context/AuthContext'; // 2. للوصول للشنطة
+import { useNavigate } from 'react-router-dom'; 
+import { useAuth } from '../../../context/AuthContext'; 
 import './SignupForm.css';
 
 export default function SignupForm() {
-  const { login } = useAuth(); // سحب دالة التسجيل/الدخول من الشنطة
+  const { login } = useAuth(); 
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: '', // تأكدي من مطابقة الاسم مع الـ input name
+    name: '', 
     phone: '',
     address: '',
     password: '',
@@ -32,32 +32,32 @@ const [errors, setErrors] = useState({});
  const handleSubmit = (e) => {
     e.preventDefault();
     
-    // استدعاء الـ validation الذي سنقوم بتعديله أيضاً
+    // استدعاء الـ validation
     const validationErrors = validateSignup(formData);
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length === 0) {
-      // لاحظي هنا نرسل البيانات كما هي لأن الأسماء أصبحت مطابقة للـ API
-      console.log("إرسال الطلب إلى /auth/register بالبيانات:", formData);
+      
+      const registerRequestBody = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,       
+        password: formData.password, 
+        address: formData.address,   
+      };
 
-      // const newUser = {
-      //   id: Date.now(),
-      //   name: formData.name,
-      //   email: formData.email,
-      //   address: formData.address,
-      //   role: "customer" // دور افتراضي لمستخدمي المنصة
-      // };
+      // console.log("إرسال الطلب إلى /auth/register بالبيانات الكاملة:", registerRequestBody);
 
-      const registeredUser = {
-    email: formData.email,
-    password: formData.password,
-    name: formData.name
-  };
-localStorage.setItem("registered_user_test", JSON.stringify(registeredUser));
-      // 4. تسجيل دخول المستخدم تلقائياً بعد إنشاء الحساب
-      login(registeredUser);
+      localStorage.setItem("registered_user_test", JSON.stringify(registerRequestBody));
+      const mockServerResponse = {
+        userId: "mock_id_" + Date.now(),
+        name: formData.name,
+        email: formData.email,
+        role: "customer", 
+        token: "mock_jwt_token_for_testing_kanaan_platform...",
+      };
 
-      // 5. توجيه المستخدم للصفحة الرئيسية
+      login(mockServerResponse);
       navigate("/");
     }
   };

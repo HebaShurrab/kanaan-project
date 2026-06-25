@@ -1,4 +1,3 @@
-/* شريط البحث العلوي */
 .search-overlay {
   position: absolute;
   top: 0;
@@ -10,7 +9,7 @@
   align-items: center;
   padding: 0 24px;
   z-index: 1100;
-  animation: slideIn 0.3s ease-out; /* التأثير عند الظهور */
+  animation: slideIn 0.3s ease-out; 
 }
 
 .search-container {
@@ -40,7 +39,6 @@
   padding: 5px;
 }
 
-/* تعريف الأنيميشن لكي لا يحدث خطأ */
 @keyframes slideIn {
   from {
     opacity: 0;

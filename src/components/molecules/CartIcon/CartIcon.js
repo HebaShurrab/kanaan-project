@@ -1,4 +1,3 @@
-// src/components/molecules/CartIcon/CartIcon.js
 import React from 'react';
 import { ShoppingCart } from "lucide-react";
 import './CartIcon.css';

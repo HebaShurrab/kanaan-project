@@ -7,7 +7,7 @@
 }
 
 .login-extras {
-    @apply w-full flex justify-between items-center text-white/90 text-sm mb-10;
+    @apply w-full flex justify-end items-center text-white/90 text-sm mb-10;
 }
 
 .remember-checkbox {
@@ -23,14 +23,46 @@
 }
 
 .login-submit-btn {
-    @apply w-full bg-white text-emerald-900 font-bold py-3.5 rounded-full 
+    @apply w-full bg-[#1f4d1f] text-white font-bold py-4 rounded-[50px] 
            hover:bg-opacity-90 transition-all text-xl shadow-lg;
 }
 
 .go-to-signup {
-    @apply text-white/80 mt-6 text-sm;
+    @apply text-white/80 mt-6 text-sm text-center;
 }
 
 .go-to-signup a {
-    @apply text-white font-bold hover:underline ml-1;
+    @apply text-white font-bold hover:underline mr-1;
+}
+
+@media (max-width: 1024px) and (min-width: 641px) {
+  .inputs-group {
+        @apply gap-[18px] mb-6; 
+    }
+    
+    .login-extras {
+        @apply mb-8 text-sm;
+    }
+
+    .login-submit-btn {
+        @apply py-3.5 text-lg rounded-[50px]; 
+    }
+}
+
+@media (max-width: 640px) {
+    .inputs-group {
+        @apply gap-4 mb-4;
+    }
+
+    .login-extras {
+        @apply mb-6 text-xs;
+    }
+
+    .login-submit-btn {
+        @apply py-3 text-base rounded-[50px]; 
+    }
+
+    .go-to-signup {
+        @apply mt-4 text-xs;
+    }
 }

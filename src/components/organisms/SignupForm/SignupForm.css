@@ -1,92 +1,3 @@
-/* .signup-section {
-
-  height: 100vh; 
-  
-
-  overflow: hidden; 
-
-  @apply bg-cover
-  bg-center
-  bg-no-repeat
-  flex
-  items-center
-  justify-center
-  px-4;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
-                    url(../../../../public/assets/herophoto.jpeg);
-}
-
-.signup-overlay {
-
-  max-height: 95vh;
-  overflow-y: auto; 
-
-  @apply w-full
-  max-w-5xl
-  bg-white/10
-  backdrop-blur-sm
-  border
-  border-white/40
-  rounded-[40px]
-  px-10
-  py-6 
-  md:px-12;
-}
-
-.signup-title {
-  @apply text-white
-  text-3xl
-  md:text-3xl
-  font-bold
-  text-center
-  mb-10;
-}
-
-.signup-form {
-  @apply w-full;
-}
-
-.form-grid {
-  @apply grid
-  grid-cols-1
-  md:grid-cols-2
-  gap-4;
-}
-
-.signup-btn-wrapper {
-  @apply flex
-  justify-center
-  mt-10;
-}
-
-.signup-btn {
-  @apply w-full
-  md:w-[350px]
-  h-[60px]
-  rounded-full
-  text-xl
-  font-bold
-  bg-white
-  text-green-700
-  hover:bg-green-100
-  transition-all
-  duration-300;
-}
-
-.social-login-wrapper {
-  @apply flex
-  flex-col
-  items-center
-  justify-center
-  mt-6
-  gap-3;
-}
-
-.social-login-text {
-  @apply text-white
-  text-lg;
-} */
- 
  .signup-form {
   @apply w-full;
 }
@@ -100,7 +11,6 @@
 }
 
 .signup-btn {
-  /* التنسيق الخاص بالزر كما هو */
   @apply w-full md:w-[350px] h-[60px] rounded-full text-xl font-bold bg-white text-green-700 hover:bg-green-100 transition-all duration-300;
 }
 
@@ -116,4 +26,3 @@
   mt-6
   gap-3;
 }
-/* باقي التنسيقات للـ social-login-wrapper... */

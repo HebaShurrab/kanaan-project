@@ -7,14 +7,6 @@ import './HeroSection.css';
 export default function HeroSection() {
   return (
     <section id="home" className="hero-container">
-      {/* Background Image */}
-      <img 
-        src="/images/herophoto.jpeg" 
-        alt="حقول الزيتون الفلسطينية" 
-        className="hero-bg-img" 
-      />
-      
-      {/* Overlay */}
       <div className="hero-overlay" />
 
       <div className="hero-inner-content">

@@ -4,11 +4,9 @@ import AuthInput from '../../molecules/AuthInput/AuthInput';
 import Button from '../../atoms/Button/Button';
 import { validateResetPassword } from '../../../validations/authValidation'; // استدعاء الدالة الجديدة
 import './NewPasswordForm.css';
-
-const NewPasswordForm = () => {
+const NewPasswordForm = ({ email = "test@kanaan.ps", resetToken = "mock_otp_token_123" }) => {
   const navigate = useNavigate();
   
-  // --- 1. State Management ---
   const [passwords, setPasswords] = useState({
     newPassword: '',
     confirmPassword: ''
@@ -16,35 +14,32 @@ const NewPasswordForm = () => {
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
 
-  // --- 2. Logic: دالة معالجة التغيير الموحدة ---
   const handleChange = (e) => {
     const { name, value } = e.target;
     setPasswords(prev => ({ ...prev, [name]: value }));
-    
-    // QA Tip: مسح الأخطاء فوراً عند بدء التصحيح لتحسين الـ UX
     if (errors[name] || errors.confirmPassword) {
       setErrors({});
     }
   };
 
-  // --- 2. Logic: دالة الإرسال ---
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // استخدام التحقق المركزي
     const validationErrors = validateResetPassword(passwords);
     setErrors(validationErrors);
 
-    // إذا كان كائن الأخطاء فارغاً (Object.keys(errors).length === 0)
     if (Object.keys(validationErrors).length === 0) {
       setIsLoading(true);
+      const resetPasswordRequestBody = {
+        email: email,                       
+        resetToken: resetToken,           
+        newPassword: passwords.newPassword, 
+      };
       
-      console.log("إرسال كلمة المرور الجديدة للسيرفر...");
-      
-      // محاكاة استجابة السيرفر
+      console.log("إرسال الطلب إلى POST /auth/reset-password بالبيانات:", resetPasswordRequestBody);
       setTimeout(() => {
         setIsLoading(false);
-        // هنا يمكنك إضافة رسالة نجاح قبل التحويل
+        alert("تم تحديث كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول.");
         navigate("/login");
       }, 1500);
     }
@@ -64,11 +59,11 @@ const NewPasswordForm = () => {
       <div className="inputs-container">
         <AuthInput 
           type="password" 
-          name="newPassword" // ضروري لعمل handleChange
+          name="newPassword" 
           placeholder="كلمة المرور الجديدة" 
           value={passwords.newPassword}
           onChange={handleChange}
-          error={errors.newPassword} // عرض الخطأ من الملف الموحد
+          error={errors.newPassword} 
         />
         <AuthInput 
           type="password" 

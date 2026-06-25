@@ -1,54 +1,55 @@
-.footer {
-  background: #1a3d1a;
-  color: #fff;
-  padding: 80px 0 40px;
-  margin-top: 100px;
+.footer-main {
+  @apply w-full bg-[#1a3d1a] text-white pt-20 pb-10 mt-24;
+}
+.footer-grid-container {
+  @apply max-w-[1200px] mx-auto px-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 text-right max-sm:text-center;
+}
+.footer-section-logo {
+  @apply flex flex-col max-sm:items-center;
 }
 
-.footer-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 28px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 50px;
+.logo-wrapper {
+  @apply h-[90px] flex items-center mb-4;
 }
 
-.logo-row img {
-  height: 90px;
+.logo-wrapper img {
+  @apply h-[90px] object-contain;
 }
 
-.footer-title {
-  margin-bottom: 16px;
-  color: #8fc45a;
-  font-size: 20px;
+.footer-description {
+  @apply text-[17px] text-gray-300 leading-relaxed max-w-xs;
+}
+.footer-heading {
+  @apply text-[#8fc45a] text-xl font-semibold mb-5;
+}
+.footer-links-list {
+  @apply flex flex-col gap-3;
 }
 
-.footer-text {
-  font-size: 17px;
-  color: #ccc;
-  line-height: 2;
+.footer-custom-link {
+  @apply text-[17px] text-gray-300 hover:text-white hover:underline transition-colors duration-300 block;
 }
 
-.footer-link {
-  display: block;
-  color: #ccc;
-  text-decoration: none;
-  margin-bottom: 12px;
-  font-size: 17px;
-  transition: color 0.3s ease;
+.footer-contact-list {
+  @apply flex flex-col gap-4;
 }
 
-.footer-link:hover {
-  color: #fff;
-  text-decoration: underline;
+.footer-contact-item {
+  @apply text-[17px] text-gray-300 flex items-center gap-3 justify-start max-sm:justify-center;
 }
 
-.footer-bottom {
-  border-top: 1px solid rgba(255,255,255,0.1);
-  margin-top: 50px;
-  padding-top: 25px;
-  text-align: center;
-  font-size: 15px;
-  color: #aaa;
+.direction-ltr {
+  direction: ltr;
+}
+
+.footer-section-social {
+  @apply flex flex-col max-sm:items-center;
+}
+
+.social-icons-wrapper {
+  @apply flex max-sm:justify-center w-full;
+}
+
+.footer-copyrights {
+  @apply border-t border-white/10 mt-12 pt-6 text-center text-sm text-gray-400;
 }

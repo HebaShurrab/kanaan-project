@@ -1,70 +1,120 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react'; 
 import ProductCard from '../../molecules/ProductCard/ProductCard';
 import Button from '../../atoms/Button/Button';
-import {  Package, Utensils, Gem ,Shirt,Spool} from "lucide-react";
+import { Package } from "lucide-react"; 
+import { useCart } from '../../../context/CartContext'; 
+import { productsData } from '../../../mock/productsData'; 
+import { categoriesData } from '../../../mock/categoryMock'; 
+import { getIconComponent } from '../../../utils/iconHelper'; 
 import './ProductsSection.css';
 
-// بيانات المنتجات (ممكن لاحقًا تتحول API)
-const PRODUCTS = [
-  { id: 1, name: "سوار تراثي مطرز",       price: 45,  category: "accessories", rating: 4.8, reviews: 24,
-    image: "https://images.unsplash.com/photo-1611085583191-a3b181a88401?w=400&q=75&auto=format" },
-  { id: 2, name: "حقيبة تطريز فلسطيني",   price: 120, category: "crafts",      rating: 4.9, reviews: 38,
-    image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&q=75&auto=format" },
-  { id: 3, name: "زيت زيتون بكر",          price: 85,  category: "food",        rating: 5.0, reviews: 61,
-    image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400&q=75&auto=format" },
-  { id: 4, name: "صابون النابلسي",         price: 30,  category: "skincare",    rating: 4.7, reviews: 45,
-    image: "https://images.unsplash.com/photo-1601612628452-9e99ced43524?w=400&q=75&auto=format" },
-  { id: 5, name: "معمول بالتمر",           price: 55,  category: "food",        rating: 4.6, reviews: 19,
-    image: "https://images.unsplash.com/photo-1590080874088-eec64895b423?w=400&q=75&auto=format" },
-  { id: 6, name: "ثوب تطريز تقليدي",      price: 320, category: "crafts",      rating: 4.9, reviews: 12,
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=75&auto=format" },
-  { id: 7, name: "طحينة سمسم",            price: 40,  category: "food",        rating: 4.8, reviews: 33,
-    image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400&q=75&auto=format" },
-  { id: 8, name: "عسل السدر الفلسطيني",  price: 150, category: "food",        rating: 5.0, reviews: 27,
-    image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400&q=75&auto=format" },
-];
-const CATEGORIES = [
-  { id: "all", label: "الكل", icon: <Package size={20} /> },
-  { id: "food", label: "منتجات غذائية", icon: <Utensils size={20} /> },
-  // { id: "skincare", label: "عناية بالبشرة", icon: <Sparkles size={20} /> },
-  { id: "crafts", label: "حرف يدوية و أدوات", icon: <Spool size={20} /> },
-  { id: "accessories", label: " اكسسوارات", icon: <Gem size={20} /> },
-  { id: "clothing", label: "ملابس", icon: <Shirt size={20} /> },
-];
+const STORAGE_PRODUCTS_KEY = 'kanaan_products';
+const STORAGE_CATEGORIES_KEY = 'kanaan_categories';
 
 export default function ProductsSection({ onAddToCart }) {
   const [active, setActive] = useState("all");
+  const { addToCart } = useCart(); 
+  const [products, setProducts] = useState(productsData);
+
+  useEffect(() => {
+    const savedProducts = localStorage.getItem(STORAGE_PRODUCTS_KEY);
+    if (savedProducts) {
+      setProducts(JSON.parse(savedProducts));
+    }
+  }, []); 
+
+  const categories = useState(() => {
+    const savedCategories = localStorage.getItem(STORAGE_CATEGORIES_KEY);
+    const parsedCategories = savedCategories ? JSON.parse(savedCategories) : categoriesData;
+
+    return [
+      { id: "all", label: "الكل", icon: <Package size={20} /> },
+      ...parsedCategories.map(cat => {
+        const IconComponent = getIconComponent(cat.icon || 'Package');
+        return {
+          id: cat._id,
+          label: cat.name,
+          icon: <IconComponent size={20} />
+        };
+      })
+    ];
+  })[0]; 
+
+  const handleAddToCartAction = (product) => {
+    if (onAddToCart) {
+      onAddToCart(product); 
+    } else {
+      addToCart(product);   
+    }
+  };
+
+  const allProductsOldestFirst = [...products];
 
   const filtered = active === "all" 
-    ? PRODUCTS 
-    : PRODUCTS.filter((p) => p.category === active);
+    ? allProductsOldestFirst 
+    : allProductsOldestFirst.filter((p) => {
+        const productCategoryId = typeof p.category === 'object' ? p.category?._id : p.category;
+        return productCategoryId === active;
+      });
+
+  const latestEightProducts = filtered.slice(0, 8);
+
+  const hasMoreProducts = filtered.length > 8;
 
   return (
-    <section className="products-section" id="products">
-      <div className="container">
+    <section className="products-section" id="products" dir="rtl">
+      <div className="products-container">
+        
         <header className="section-header">
           <h2>كل منتج حكاية... اكتشف جمال المنتجات الفلسطينية</h2>
         </header>
 
         <nav className="filter-nav">
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <Button
-              key={cat.id} variant={active === cat.id ? 'primary' : 'outline'}
+              key={cat.id} 
+              variant={active === cat.id ? 'primary' : 'outline'}
               onClick={() => setActive(cat.id)}
             >
-              {cat.icon} {cat.label}
+              <div className="btn-content-flex">
+                {cat.icon} 
+                <span>{cat.label}</span>
+              </div>
             </Button>
           ))}
         </nav>
 
-        <div className="products-grid">
-          {filtered.map(product => (
-            <ProductCard 
-              key={product.id} product={product} onAddToCart={onAddToCart} 
-            />
-          ))}
+        <div className="w-full px-4 max-sm:px-2">
+          {latestEightProducts.length > 0 ? (
+            <div className="products-grid-layout">
+              {latestEightProducts.map((item) => (
+                <div key={item._id} className="w-full flex justify-center">
+                  <ProductCard 
+                    product={item} 
+                    onAddToCart={handleAddToCartAction} 
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="no-products-message">
+              <p className="text-base font-bold mb-1">عذراً، لا توجد منتجات متوفرة حالياً في هذا القسم</p>
+              <p className="text-xs">سيقوم الأدمن بإضافة منتجات تراثية جديدة قريباً!</p>
+            </div>
+          )}
         </div>
+          
+        {hasMoreProducts && (
+          <div className="w-full flex justify-center mt-8">
+            <button 
+              onClick={() => window.location.href = `/products?category=${active}`}
+              className="px-6 py-2.5 border border-[#2d6a2d] text-[#2d6a2d] font-bold rounded-xl hover:bg-[#2d6a2d] hover:text-white transition-all text-sm shadow-sm"
+            >
+              عرض كافة المنتجات في هذا القسم
+            </button>
+          </div>
+        )}
+
       </div>
     </section>
   );

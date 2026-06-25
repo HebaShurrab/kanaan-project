@@ -1,6 +1,4 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-
-// 1. إنشاء السياق (الشنطة)
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -11,10 +9,9 @@ const [user, setUser] = useState(() => {
 
 const [isLoggedIn, setIsLoggedIn] = useState(() => {
     const savedUser = localStorage.getItem("kanaan_user");
-    return !!savedUser; // سيصبح true إذا وجد مستخدم، و false إذا لم يجد
+    return !!savedUser; 
 });
 
-  // أول ما يفتح الموقع، بنشوف إذا في مستخدم مخزن في المتصفح
   useEffect(() => {
     const savedUser = localStorage.getItem("kanaan_user");
     if (savedUser) {
@@ -42,5 +39,4 @@ const [isLoggedIn, setIsLoggedIn] = useState(() => {
   );
 };
 
-// Hook بسيط عشان نستخدمه في الصفحات
 export const useAuth = () => useContext(AuthContext);

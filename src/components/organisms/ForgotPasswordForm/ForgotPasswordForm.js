@@ -1,21 +1,20 @@
 import React, { useState } from 'react';
 import AuthInput from '../../molecules/AuthInput/AuthInput';
 import Button from '../../atoms/Button/Button';
-import { useNavigate } from "react-router-dom"; // 1. استيراد الهوك
-import { LuKeyRound } from "react-icons/lu"; // أو أي مكتبة أيقونات تستخدمها
+import { useNavigate } from "react-router-dom"; 
+import { LuKeyRound } from "react-icons/lu"; 
 import { validateForgotPassword } from '../../../validations/authValidation';
 import './ForgotPasswordForm.css';
 
 
 const ForgotPasswordForm = () => {
   const [email, setEmail] = useState('');
-  const [error, setError] = useState(''); // لتخزين خطأ الإيميل
-  const navigate = useNavigate(); // 2. تهيئة الهوك
+  const [error, setError] = useState(''); 
+  const navigate = useNavigate(); 
 
  const handleSubmit = (e) => {
     e.preventDefault();
     
-    // استخدام الـ Validation
     const validationErrors = validateForgotPassword({ email });
     
     if (validationErrors.email) {
@@ -23,7 +22,6 @@ const ForgotPasswordForm = () => {
     } else {
       setError('');
       console.log('Sending reset link to:', email);
-      // محاكاة النجاح والانتقال لصفحة الكود
       navigate("/otp");
     }
   }; 
@@ -46,9 +44,9 @@ const ForgotPasswordForm = () => {
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
-            if(error) setError(''); // مسح الخطأ عند الكتابة
+            if(error) setError(''); 
           }}
-          error={error} // تمرير الخطأ للمكون
+          error={error} 
         />
       </div>
 

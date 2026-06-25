@@ -1,6 +1,7 @@
-/* src/components/pages/HomePage/HomePage.css */
 .home-page {
   width: 100%;
   min-height: 100vh;
-  /* أي تنسيقات عامة للصفحة ككل */
+  display: block;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
 }

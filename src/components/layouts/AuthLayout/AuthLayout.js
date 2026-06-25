@@ -9,7 +9,6 @@ export default function AuthLayout({ children, title }) {
   return (
     <section className="auth-layout-container">
       <div className="auth-card-overlay">
-        {/* زر الإغلاق موحد لكل الصفحات */}
         <button 
           onClick={() => navigate("/")} 
           className="close-auth-btn"
@@ -17,10 +16,8 @@ export default function AuthLayout({ children, title }) {
           <IoMdClose size={30} />
         </button>
 
-        {/* العنوان يتغير حسب الصفحة */}
         {title && <h1 className="auth-layout-title">{title}</h1>}
 
-        {/* هنا يظهر محتوى الفورم (Signup, Login, etc.) */}
         <div className="auth-content">
           {children}
         </div>

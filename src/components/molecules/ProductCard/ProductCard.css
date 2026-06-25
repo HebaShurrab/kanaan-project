@@ -1,56 +1,70 @@
+
 .product-card {
-  background: #fff;
-  border-radius: 16px;
-  border: 1px solid #eeebe4;
-  overflow: hidden;
-  transition: 0.3s;
-  direction: rtl;
+  @apply bg-white rounded-2xl border border-[#eeebe4] flex flex-col relative transition-all duration-300 ease-in-out;
+  overflow: hidden !important; 
+  
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .product-card:hover {
-  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-  transform: translateY(-5px);
+  @apply shadow-lg transform -translate-y-1;
 }
 
 .image-container {
-  position: relative;
-  height: 280px;
-  overflow: hidden;
-  background: #f8f6f0;
+  @apply w-full overflow-hidden relative bg-white aspect-[4/3] rounded-t-2xl max-sm:rounded-t-xl;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 240px;
 }
 
 .image-container img {
-  width: 100%;
-  height: 100%;
+  @apply w-full h-full transition-transform duration-500 ease-in-out transform;
   object-fit: cover;
-  transition: 0.5s;
+  object-position: center;
 }
 
-.product-card:hover img { transform: scale(1.08); }
+.product-card:hover .image-container img {
+  @apply scale-105;
+}
 
-/* .wishlist-btn {
-  position: absolute;
-  top: 10px; left: 10px;
-  background: rgba(255,255,255,0.9);
-  border: none;
-  border-radius: 50%;
-  padding: 8px;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-} */
-
-.card-content { padding: 15px; }
+.card-content { 
+  @apply p-4 flex flex-col gap-2;
+  @apply max-sm:p-3 max-sm:gap-1.5; 
+}
 
 .card-content h3 {
-  font-size: 1.1rem;
-  margin: 0 0 8px;
-  color: #222;
+  @apply text-base font-bold text-gray-800 leading-tight line-clamp-1;
+  @apply max-sm:text-sm; 
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
 }
 
-.rating { display: flex; align-items: center; gap: 5px; margin-bottom: 12px; font-size: 0.8rem; color: #888; }
+/* سطر السعر */
+.card-price-row {
+  @apply mb-1;
+}
 
-.card-footer { display: flex; justify-content: space-between; align-items: center; }
+.price { 
+  @apply font-extrabold text-lg text-[#2a6c2d];
+  @apply max-sm:text-base; 
+}
 
-.price { font-weight: 800; font-Size: 1.2rem; color: #2d6a2d; }
+.card-footer-buttons { 
+  @apply grid grid-cols-1 gap-1.5 mt-1.5 w-full;
+  
+  @apply lg:grid-cols-2 lg:gap-2; 
+}
 
-.add-to-cart-btn { padding: 8px 16px !important; font-size: 0.9rem !important; }
+.add-to-cart-btn, .view-product-btn { 
+  @apply flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-sm font-medium w-full transition-colors duration-300 whitespace-nowrap !important;
+  @apply max-sm:text-xs max-sm:py-1.5; 
+}
+.view-product-btn {
+  @apply bg-[#f5f4f0] text-gray-600 border border-[#e1ded7] !important;
+}
+
+.view-product-btn:hover {
+  @apply bg-[#eae8e1] text-gray-800 !important;
+}
